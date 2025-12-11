@@ -1,51 +1,109 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
+    <meta charset="utf-8" />
+    <title>Login | Admin</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login</title>
-    <link rel="preconnect" href="https://fonts.bunny.net">
-    <link href="https://fonts.bunny.net/css?family=inter:400,500,600&display=swap" rel="stylesheet" />
-    <style>
-        body { font-family: 'Inter', sans-serif; background: #f3f4f6; display: flex; align-items: center; justify-content: center; min-height: 100vh; }
-        .card { background: white; padding: 24px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); width: 100%; max-width: 400px; }
-        h1 { margin-bottom: 16px; font-size: 22px; text-align: center; }
-        label { display: block; margin-top: 12px; font-weight: 600; }
-        input[type="email"], input[type="password"] { width: 100%; padding: 10px 12px; border: 1px solid #e5e7eb; border-radius: 8px; margin-top: 6px; }
-        .actions { margin-top: 16px; display: flex; align-items: center; justify-content: space-between; }
-        button { background: #2563eb; color: white; padding: 10px 14px; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; }
-        .error { color: #b91c1c; margin-top: 6px; font-size: 13px; }
-        .remember { display: flex; align-items: center; gap: 6px; margin-top: 10px; }
-    </style>
+    <meta content="Admin Login" name="description" />
+    <!-- App favicon -->
+    <link rel="shortcut icon" href="{{ asset('assets/images/favicon.ico') }}">
+
+    <!-- Bootstrap Css -->
+    <link href="{{ asset('assets/css/bootstrap.min.css') }}" id="bootstrap-style" rel="stylesheet" type="text/css" />
+    <!-- Icons Css -->
+    <link href="{{ asset('assets/css/icons.min.css') }}" rel="stylesheet" type="text/css" />
+    <!-- App Css-->
+    <link href="{{ asset('assets/css/app.min.css') }}" id="app-style" rel="stylesheet" type="text/css" />
 </head>
-<body>
-    <div class="card">
-        <h1>Admin Login</h1>
-        <form method="POST" action="{{ route('login.attempt') }}">
-            @csrf
-            <label for="email">Email</label>
-            <input id="email" type="email" name="email" value="{{ old('email') }}" required autofocus>
-            @error('email')
-                <div class="error">{{ $message }}</div>
-            @enderror
 
-            <label for="password">Password</label>
-            <input id="password" type="password" name="password" required>
-            @error('password')
-                <div class="error">{{ $message }}</div>
-            @enderror
+<body data-topbar="colored">
+    <!-- Background -->
+    <div class="account-pages"></div>
+    <!-- Begin page -->
+    <div class="wrapper-page">
+        <div class="card">
+            <div class="card-body">
+                <div class="auth-logo">
+                    <h3 class="text-center">
+                        <a href="{{ url('/') }}" class="logo d-block my-4">
+                            <img src="{{ asset('assets/images/logo-dark.png') }}" class="logo-dark mx-auto" height="30" alt="logo-dark">
+                            <img src="{{ asset('assets/images/logo-light.png') }}" class="logo-light mx-auto" height="30" alt="logo-light">
+                        </a>
+                    </h3>
+                </div>
 
-            <label class="remember">
-                <input type="checkbox" name="remember">
-                <span>Remember me</span>
-            </label>
+                <div class="p-3">
+                    <h4 class="text-muted font-size-18 text-center">Welcome Back !</h4>
+                    <p class="text-muted text-center">Sign in to continue to Admin Panel.</p>
 
-            <div class="actions">
-                <span></span>
-                <button type="submit">Login</button>
+                    @if ($errors->any())
+                        <div class="alert alert-danger">
+                            <ul class="mb-0">
+                                @foreach ($errors->all() as $error)
+                                    <li>{{ $error }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
+
+                    <form class="form-horizontal" method="POST" action="{{ route('login.attempt') }}">
+                        @csrf
+
+                        <div class="mb-3">
+                            <label class="form-label" for="email">Email</label>
+                            <input type="email" class="form-control @error('email') is-invalid @enderror" 
+                                   id="email" name="email" value="{{ old('email') }}" 
+                                   placeholder="Enter email" required autofocus>
+                            @error('email')
+                                <span class="invalid-feedback" role="alert">
+                                    <strong>{{ $message }}</strong>
+                                </span>
+                            @enderror
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label" for="password">Password</label>
+                            <input type="password" class="form-control @error('password') is-invalid @enderror" 
+                                   id="password" name="password" placeholder="Enter password" required>
+                            @error('password')
+                                <span class="invalid-feedback" role="alert">
+                                    <strong>{{ $message }}</strong>
+                                </span>
+                            @enderror
+                        </div>
+
+                        <div class="mb-3 row">
+                            <div class="col-6">
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" id="remember" name="remember">
+                                    <label class="form-check-label" for="remember">Remember me</label>
+                                </div>
+                            </div>
+                            <div class="col-6 text-end">
+                                <button class="btn btn-primary w-md waves-effect waves-light" type="submit">Log In</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
             </div>
-        </form>
+        </div>
+
+        <div class="text-center">
+            <p class="text-muted">
+                ©
+                <script>document.write(new Date().getFullYear())</script> Admin Panel. All rights reserved.
+            </p>
+        </div>
     </div>
+
+    <!-- JAVASCRIPT -->
+    <script src="{{ asset('assets/libs/jquery/jquery.min.js') }}"></script>
+    <script src="{{ asset('assets/libs/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+    <script src="{{ asset('assets/libs/metismenu/metisMenu.min.js') }}"></script>
+    <script src="{{ asset('assets/libs/simplebar/simplebar.min.js') }}"></script>
+    <script src="{{ asset('assets/libs/node-waves/waves.min.js') }}"></script>
+
+    <!-- App js -->
+    <script src="{{ asset('assets/js/app.js') }}"></script>
 </body>
 </html>
-
